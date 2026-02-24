@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostingYuk - Server Minecraft</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0F172A;
+            color: white;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: #1E293B;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .nav-logo {
+            color: #2DD4BF;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        /* SECTION UMUM */
+        .content-section {
+            background-color: #1E293B;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: #2DD4BF;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2DD4BF;
+        }
+
+        /* PAKET REKOMENDASI */
+        .paket-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .paket-item {
+            background-color: #0F172A;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #2DD4BF;
+        }
+
+        .paket-nama {
+            color: #2DD4BF;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .paket-harga {
+            color: #2DD4BF;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .paket-spesifikasi {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-pilih {
+            background-color: #2DD4BF;
+            color: #0F172A;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .btn-pilih:active {
+            background-color: #14B8A6;
+        }
+
+        /* HALAMAN UMUM */
+        .halaman {
+            display: none;
+        }
+
+        .halaman.active {
+            display: block;
+        }
+
+        /* TOMBOL UMUM */
+        .btn-action {
+            background-color: #2DD4BF;
+            color: #0F172A;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 100%;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-kembali {
+            background-color: #64748B;
+            color: white;
+        }
+
+        .btn-action:active {
+            opacity: 0.8;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            background-color: #0F172A;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #2DD4BF;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-text {
+            color: #2DD4BF;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #1E293B;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* PAKET MURAH SECTION */
+        .paket-murah {
+            border-left: 4px solid #F59E0B;
+        }
+
+        .paket-murah .paket-nama {
+            color: #F59E0B;
+        }
+
+        .paket-premium {
+            border-left: 4px solid #8B5CF6;
+        }
+
+        .paket-premium .paket-nama {
+            color: #8B5CF6;
+        }
+    </style>
+</head>
+<body>
+    <!-- HALAMAN UTAMA -->
+    <div class="halaman active" id="halaman-utama">
+        <nav>
+            <div class="nav-logo">HostingYuk - Server Minecraft</div>
+        </nav>
+
+        <!-- PAKET MURAH (1RIBU - 100RB) -->
+        <div class="content-section">
+            <h2 class="section-title">PAKET EKONOMIS SUPER MURAH</h2>
+            <div class="paket-grid">
+                <div class="paket-item paket-murah">
+                    <div class="paket-nama">PAKET PEMULA</div>
+                    <div class="paket-harga">Rp 1.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 512MB<br>
+                        CPU: 1 Core<br>
+                        Slot: 2 Pemain<br>
+                        Versi: Vanilla
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET PEMULA', 1000, 'RAM: 512MB | CPU: 1 Core | Slot: 2 Pemain | Versi: Vanilla')">Pilih Paket</button>
+                </div>
+
+                <div class="paket-item paket-murah">
+                    <div class="paket-nama">PAKET KECIL</div>
+                    <div class="paket-harga">Rp 10.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 1GB<br>
+                        CPU: 1 Core<br>
+                        Slot: 5 Pemain<br>
+                        Versi: Vanilla/Bedrock
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET KECIL', 10000, 'RAM: 1GB | CPU: 1 Core | Slot: 5 Pemain | Versi: Vanilla/Bedrock')">Pilih Paket</button>
+                </div>
+
+                <div class="paket-item paket-murah">
+                    <div class="paket-nama">PAKET TEMAN</div>
+                    <div class="paket-harga">Rp 50.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 2GB<br>
+                        CPU: 2 Core<br>
+                        Slot: 10 Pemain<br>
+                        Dapat Tambah Plugin Sederhana
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET TEMAN', 50000, 'RAM: 2GB | CPU: 2 Core | Slot: 10 Pemain | Dapat Tambah Plugin Sederhana')">Pilih Paket</button>
+                </div>
+
+                <div class="paket-item paket-murah">
+                    <div class="paket-nama">PAKET KELUARGA</div>
+                    <div class="paket-harga">Rp 100.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 4GB<br>
+                        CPU: 2 Core<br>
+                        Slot: 20 Pemain<br>
+                        Dapat Tambah Mod Ringan
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET KELUARGA', 100000, 'RAM: 4GB | CPU: 2 Core | Slot: 20 Pemain | Dapat Tambah Mod Ringan')">Pilih Paket</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAKET REKOMENDASI (100RB - 500RB) -->
+        <div class="content-section">
+            <h2 class="section-title">PAKET REKOMENDASI</h2>
+            <div class="paket-grid">
+                <div class="paket-item">
+                    <div class="paket-nama">PAKET EKONOMI</div>
+                    <div class="paket-harga">Rp 250.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 8GB<br>
+                        CPU: 4 Core<br>
+                        Slot: 40 Pemain<br>
+                        SSD 30GB
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET EKONOMI', 250000, 'RAM: 8GB | CPU: 4 Core | Slot: 40 Pemain | SSD 30GB')">Pilih Paket</button>
+                </div>
+
+                <div class="paket-item">
+                    <div class="paket-nama">PAKET STANDARD PLUS</div>
+                    <div class="paket-harga">Rp 500.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 16GB<br>
+                        CPU: 8 Core<br>
+                        Slot: 75 Pemain<br>
+                        SSD 60GB
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET STANDARD PLUS', 500000, 'RAM: 16GB | CPU: 8 Core | Slot: 75 Pemain | SSD 60GB')">Pilih Paket</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAKET PREMIUM (500RB - 5JT) -->
+        <div class="content-section">
+            <h2 class="section-title">PAKET PREMIUM</h2>
+            <div class="paket-grid">
+                <div class="paket-item paket-premium">
+                    <div class="paket-nama">PAKET PRO</div>
+                    <div class="paket-harga">Rp 1.000.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 32GB<br>
+                        CPU: 12 Core<br>
+                        Slot: 150 Pemain<br>
+                        SSD 100GB + IP Dedicasi
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET PRO', 1000000, 'RAM: 32GB | CPU: 12 Core | Slot: 150 Pemain | SSD 100GB + IP Dedicasi')">Pilih Paket</button>
+                </div>
+
+                <div class="paket-item paket-premium">
+                    <div class="paket-nama">PAKET ELITE</div>
+                    <div class="paket-harga">Rp 2.500.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 64GB<br>
+                        CPU: 16 Core<br>
+                        Slot: 300 Pemain<br>
+                        SSD 200GB + DDoS Protection
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET ELITE', 2500000, 'RAM: 64GB | CPU: 16 Core | Slot: 300 Pemain | SSD 200GB + DDoS Protection')">Pilih Paket</button>
+                </div>
+
+                <div class="paket-item paket-premium">
+                    <div class="paket-nama">PAKET ULTIMATE</div>
+                    <div class="paket-harga">Rp 5.000.000 / Bulan</div>
+                    <div class="paket-spesifikasi">
+                        RAM: 128GB<br>
+                        CPU: 32 Core<br>
+                        Slot: UNLIMITED<br>
+                        SSD 500GB + Full Manajemen Server
+                    </div>
+                    <button class="btn-pilih" onclick="pilihPaket('PAKET ULTIMATE', 5000000, 'RAM: 128GB | CPU: 32 Core | Slot: UNLIMITED | SSD 500GB + Full Manajemen Server')">Pilih Paket</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAKET SERVER LAINNYA (1RIBU - 5JT) -->
+        <div class="content-section">
+            <h2 class="section-title">PAKET SERVER LAINNYA (1.000 - 5.000.000)</h2>
+            <div class="paket-grid" id="daftar-paket"></div>
+        </div>
+
+        <footer>
+            &copy; 2024 HostingYuk - Dukungan 24/7
+        </footer>
+    </div>
+
+    <!-- HALAMAN CHECKOUT -->
+    <div class="halaman" id="halaman-checkout">
+        <nav>
+            <div class="nav-logo">HostingYuk - Halaman Checkout</div>
+        </nav>
+
+        <div class="content-section">
+            <h2 class="section-title">DETAIL PEMESANAN</h2>
+            <div class="info-box">
+                <p>Nama Paket: <span class="highlight-text" id="co-nama-paket"></span></p>
+                <p>Spesifikasi: <span class="highlight-text" id="co-spesifikasi"></span></p>
+                <p>Total Harga: Rp <span class="highlight-text" id="co-harga"></span></p>
+            </div>
+
+            <div class="info-box">
+                <label for="input-nama">Nama Lengkap Anda:</label>
+                <input type="text" id="input-nama" placeholder="Masukkan nama lengkap..." style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; border-radius: 5px; border: none; background-color: #0F172A; color: white;">
+            </div>
+
+            <div class="info-box">
+                <label for="input-wa">Nomor WhatsApp:</label>
+                <input type="text" id="input-wa" placeholder="Contoh: +6281234567890" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; border-radius: 5px; border: none; background-color: #0F172A; color: white;">
+            </div>
+
+            <button class="btn-action" onclick="lanjutKePembayaran()">Lanjut ke Pembayaran</button>
+            <button class="btn-action btn-kembali" onclick="kembaliKeUtama()">Kembali ke Halaman Utama</button>
+        </div>
+
+        <footer>
+            &copy; 2024 HostingYuk
+        </footer>
+    </div>
+
+    <!-- HALAMAN PEMBAYARAN -->
+    <div class="halaman" id="halaman-pembayaran">
+        <nav>
+            <div class="nav-logo">HostingYuk - Pembayaran</div>
+        </nav>
+
+        <div class="content-section">
+            <h2 class="section-title">METODE PEMBAYARAN</h2>
+            <div class="info-box">
+                <p>Detail Pemesanan:</p>
+                <p>Nama: <span class="highlight-text" id="pb-nama"></span></p>
+                <p>Nomor WA: <span class="highlight-text" id="pb-wa
